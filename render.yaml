@@ -51,3 +51,9 @@ services:
       # Comma-separated admin emails. Register these accounts BEFORE sharing the URL.
       - key: ADMIN_EMAILS
         sync: false
+      # Name shown on the public pages; must match the app name on the Google consent screen.
+      - key: SITE_NAME
+        value: EVaaS
+      # Contact address on the privacy policy and terms (Google's verification needs one).
+      - key: SUPPORT_EMAIL
+        sync: false

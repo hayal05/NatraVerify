@@ -1,0 +1,42 @@
+{% extends "site/_layout.html" %}
+{% block title %}How {{ site_name }} uses Gmail{% endblock %}
+{% block page %}
+<h1>How {{ site_name }} uses Gmail</h1>
+<p class="updated">Last updated {{ policy_updated }}</p>
+<p class="lead">{{ site_name }} sends verification emails through a Gmail account you choose. It asks for the smallest permission that allows this: sending. It cannot read, search, list or delete anything in the account.</p>
+
+<h2>What we ask Google for</h2>
+<table class="table">
+  <thead><tr><th>Permission</th><th>Why we need it</th></tr></thead>
+  <tbody>
+    <tr><td><code>gmail.send</code></td><td>Send the verification emails (codes and links) that your app asks for, from the connected account. This is the only Gmail permission we request.</td></tr>
+    <tr><td><code>openid</code> and <code>email</code></td><td>Learn the address of the account you connected, so we can show it to you and put it in the From line.</td></tr>
+  </tbody>
+</table>
+
+<h2>What we do not access</h2>
+<ul>
+  <li>We cannot read your messages, drafts, labels or attachments.</li>
+  <li>We cannot see your contacts, calendar, Drive files or any other Google data.</li>
+  <li>We cannot delete or change anything in your mailbox.</li>
+</ul>
+
+<h2>What we send</h2>
+<p>We send an email only when a request arrives with one of your project's API keys, or when you press Test connection on the Senders page. Each message contains a one-time code or a verification link. We also use one platform Gmail account of our own to send password-reset emails to people who ask for them. We never send marketing, never send to a list, and never send on our own initiative from your account.</p>
+
+<h2>How we protect the connection</h2>
+<ul>
+  <li>Google gives us a refresh token when you approve. We encrypt it before it is stored and decrypt it in memory only at the moment of sending.</li>
+  <li>The token is never shown in the dashboard, written to logs or included in emails.</li>
+  <li>No person at {{ site_name }} reads the emails sent through your account.</li>
+</ul>
+
+<h2>How to disconnect</h2>
+<p>Open your project, go to the Senders tab and choose Disconnect. We ask Google to revoke the token and delete our stored copy. You can also remove access at any time from your Google account at <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">myaccount.google.com/permissions</a>. After that, {{ site_name }} can no longer send from the account.</p>
+
+<h2>Google API Services User Data Policy</h2>
+<p>{{ site_name }}'s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<p>In practice this means we use the access only to send the verification and password-reset emails described above. We do not use it for advertising, we do not sell it, and we do not let people read it other than as needed for security, to comply with law, or with your consent.</p>
+
+<p>More: <a href="{{ url_for('site.privacy') }}">Privacy policy</a> and <a href="{{ url_for('site.terms') }}">Terms of service</a>.</p>
+{% endblock %}

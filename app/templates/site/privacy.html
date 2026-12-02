@@ -1,0 +1,53 @@
+{% extends "site/_layout.html" %}
+{% block title %}Privacy policy - {{ site_name }}{% endblock %}
+{% block page %}
+<h1>Privacy policy</h1>
+<p class="updated">Last updated {{ policy_updated }}</p>
+<p class="lead">{{ site_name }} sends verification emails for developers. This page explains what we store, why, and how to have it removed.</p>
+
+<h2>Who this covers</h2>
+<p>Two groups of people have data in the service. <strong>Customers</strong> are developers who create an account, connect Gmail and use the API. <strong>Recipients</strong> are the people a customer's app sends a code or link to.</p>
+
+<h2>What we store about customers</h2>
+<ul>
+  <li>Your account email address and a salted hash of your password (never the password itself).</li>
+  <li>Your projects: name, description and settings such as code expiry and attempt limits.</li>
+  <li>API keys, stored only as hashes plus a short prefix so you can recognise a key.</li>
+  <li>The Gmail address you connect, its connection status, and the refresh token Google issues, stored encrypted. See <a href="{{ url_for('site.gmail_access') }}">How we use Gmail</a>.</li>
+</ul>
+
+<h2>What we store about recipients</h2>
+<ul>
+  <li>The recipient's email address, the purpose given by the customer's app, and timestamps.</li>
+  <li>The status of each verification (sent, verified, expired, failed) and how many attempts were made.</li>
+  <li>Codes and link tokens only as hashes. We cannot read a code or token back after it is sent.</li>
+</ul>
+<p>We do not store the content of the emails beyond what is described here, and we do not read the mailbox of any connected account.</p>
+
+<h2>How we use it</h2>
+<p>Only to run the service: sign you in, send the emails your app requests, check codes and links, enforce limits, keep the service secure and fix problems. We do not sell personal data, use it for advertising, or build profiles from it.</p>
+
+<h2>Information from Google</h2>
+<p>Our use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements. Details are on the <a href="{{ url_for('site.gmail_access') }}">Gmail access page</a>.</p>
+
+<h2>Who we share it with</h2>
+<p>Verification emails travel through Google (Gmail) and the recipient's mail provider. Our servers and database are hosted by Render. We share nothing else with third parties, except where the law requires it.</p>
+
+<h2>How long we keep it</h2>
+<p>Account and project data stays until you delete it. Deleting a project removes its API keys, connected senders and verification records. Disconnecting a Gmail sender deletes the stored token. Verification records for recipients are kept for as long as the project exists. To have your account, or a recipient's address, removed sooner, write to us{% if support_email %} at <a href="mailto:{{ support_email }}">{{ support_email }}</a>{% endif %} and we will delete it.</p>
+
+<h2>Cookies</h2>
+<p>We use one session cookie to keep you signed in, and a security token on forms. We use no advertising or analytics cookies.</p>
+
+<h2>Security</h2>
+<p>Passwords, API keys, codes and link tokens are hashed. Gmail tokens are encrypted. Connections use HTTPS. No system is perfectly secure, and we will tell affected customers if a breach reaches their data.</p>
+
+<h2>Your rights</h2>
+<p>You can ask what we hold about you, ask us to correct or delete it, or object to how it is used. Write to us{% if support_email %} at <a href="mailto:{{ support_email }}">{{ support_email }}</a>{% endif %}.</p>
+
+<h2>Changes</h2>
+<p>If we change this page in a way that matters, we update the date above and tell customers by email.</p>
+
+{% if support_email %}<h2>Contact</h2>
+<p><a href="mailto:{{ support_email }}">{{ support_email }}</a></p>{% endif %}
+{% endblock %}

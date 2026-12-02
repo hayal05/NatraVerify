@@ -1,0 +1,25 @@
+{% extends "site/_layout.html" %}
+{% block title %}{{ site_name }}: email verification through your own Gmail{% endblock %}
+{% block page %}
+<h1 class="home-title">Verify email addresses without running a mail server.</h1>
+<p class="lead">{{ site_name }} is a service for developers. Your app asks us to send a one-time code or a verification link to a person, and we send it from a Gmail account you connect, so the message comes from an address you control.</p>
+<p class="home-actions">
+  <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Create account</a>
+  <a class="btn" href="{{ url_for('auth.login') }}">Log in</a>
+</p>
+
+<h2>How it works</h2>
+<ol class="steps">
+  <li><strong>Connect a Gmail account.</strong> You approve one permission: send email. {{ site_name }} cannot read your inbox. <a href="{{ url_for('site.gmail_access') }}">Details on Gmail access</a>.</li>
+  <li><strong>Call the API.</strong> Create a project, copy its API key, and send a code or a link to the address you want to verify.</li>
+  <li><strong>Check the answer.</strong> The person types the code or clicks the link, and your app learns whether the address is theirs.</li>
+</ol>
+
+<h2>What you get</h2>
+<ul>
+  <li>One-time codes with expiry, attempt limits and resend limits you set per project.</li>
+  <li>Single-use verification links.</li>
+  <li>A backup Gmail sender that takes over if the primary one fails.</li>
+  <li>Codes and link tokens are stored only as hashes, and Gmail tokens are stored encrypted.</li>
+</ul>
+{% endblock %}

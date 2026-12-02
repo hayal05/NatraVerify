@@ -1,0 +1,49 @@
+{% extends "site/_layout.html" %}
+{% block title %}Terms of service - {{ site_name }}{% endblock %}
+{% block page %}
+<h1>Terms of service</h1>
+<p class="updated">Last updated {{ policy_updated }}</p>
+<p class="lead">By creating an account or using the API you agree to these terms.</p>
+
+<h2>The service</h2>
+<p>{{ site_name }} sends one-time codes and verification links by email, through Gmail accounts that customers connect, and tells the customer's app whether the recipient confirmed them.</p>
+
+<h2>Your account</h2>
+<ul>
+  <li>Give a real email address and keep your password and API keys secret. You are responsible for what happens with them.</li>
+  <li>Tell us if a key or password may have been exposed, and regenerate the key in the project.</li>
+  <li>You must be old enough to form a binding contract where you live.</li>
+</ul>
+
+<h2>Acceptable use</h2>
+<p>Use the service only to verify that a person controls an email address, and only for people who expect the message. You may not:</p>
+<ul>
+  <li>send spam, marketing, bulk or unsolicited email;</li>
+  <li>send to addresses you do not have a reason to verify, or enough to flood someone's inbox;</li>
+  <li>send anything misleading, abusive, illegal or harmful, or impersonate someone else;</li>
+  <li>connect a Gmail account you do not own or are not allowed to use for this;</li>
+  <li>probe, overload or try to get around the limits and security of the service.</li>
+</ul>
+<p>You must also follow Google's terms for the Gmail account you connect.</p>
+
+<h2>Gmail connection</h2>
+<p>You authorize {{ site_name }} to send email from the account you connect, only as described in <a href="{{ url_for('site.gmail_access') }}">How we use Gmail</a>. You can disconnect at any time. Gmail's own sending limits apply, and messages can be delayed or blocked by Google or the recipient's provider.</p>
+
+<h2>Limits and availability</h2>
+<p>We apply rate limits and may change them. We try to keep the service running, but we do not promise it is always available or that every email is delivered. Do not rely on it where a failed or late email could cause serious harm.</p>
+
+<h2>Suspension and ending</h2>
+<p>We may suspend or close an account that breaks these terms or puts the service or others at risk. You can stop using the service and delete your projects at any time, and ask us to delete your account.</p>
+
+<h2>Liability</h2>
+<p>The service is provided as it is, without warranties of any kind. To the extent the law allows, we are not liable for indirect or consequential loss, or for loss caused by undelivered emails, and our total liability is limited to the amount you paid us in the past twelve months.</p>
+
+<h2>Changes</h2>
+<p>We may update these terms. If a change matters, we will update the date above and tell customers by email. Continuing to use the service after that means you accept them.</p>
+
+<h2>Privacy</h2>
+<p>How we handle data is described in the <a href="{{ url_for('site.privacy') }}">Privacy policy</a>.</p>
+
+{% if support_email %}<h2>Contact</h2>
+<p><a href="mailto:{{ support_email }}">{{ support_email }}</a></p>{% endif %}
+{% endblock %}

@@ -20,6 +20,7 @@ GOOD = {
     "GOOGLE_REDIRECT_URI": BASE + "/oauth/google/callback",
     "SYSTEM_MAIL_BACKEND": "gmail",
     "ADMIN_EMAILS": "me@example.com",
+    "SUPPORT_EMAIL": "support@example.com",
 }
 
 
@@ -29,6 +30,12 @@ def cfg(**changes):
 
 def test_a_complete_production_config_has_no_problems():
     assert production_problems(GOOD) == ([], [])
+
+
+@pytest.mark.parametrize("value", ["", None, "no-at-sign"])
+def test_missing_support_email_is_only_a_warning(value):
+    errors, warnings = production_problems(cfg(SUPPORT_EMAIL=value))
+    assert errors == [] and any("SUPPORT_EMAIL" in w for w in warnings)
 
 
 @pytest.mark.parametrize("changes, name", [

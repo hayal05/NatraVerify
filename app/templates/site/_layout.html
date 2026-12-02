@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body_class %}site-page{% endblock %}
+{% block body %}
+<header class="site-header">
+  <a class="site-brand" href="{{ url_for('main.index') }}">{{ site_name }}</a>
+  <nav class="site-nav" aria-label="Account">
+    {% if g.get('user') %}
+    <a class="btn" href="{{ url_for('main.dashboard') }}">Dashboard</a>
+    {% else %}
+    <a href="{{ url_for('auth.login') }}">Log in</a>
+    <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Create account</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="prose">
+  {% block page %}{% endblock %}
+</main>
+{% include "_footer.html" %}
+{% endblock %}
