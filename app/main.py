@@ -13,7 +13,9 @@ bp = Blueprint("main", __name__)
 def index():
     if g.user is not None:
         return redirect(url_for("main.dashboard"))
-    return redirect(url_for("auth.login"))
+    # Public homepage: Google's app review needs a page that explains the service
+    # and can be opened without signing in.
+    return render_template("site/home.html")
 
 
 @bp.get("/dashboard")
