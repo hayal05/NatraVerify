@@ -1,9 +1,4 @@
-"""Public pages: privacy policy, terms, and the Gmail access explanation (Task 6.3.2).
-
-Open to everyone, no sign-in. Google's app review needs these at stable public URLs,
-and the homepage (``main.index`` for signed-out visitors) links to all three.
-``SITE_NAME`` and ``SUPPORT_EMAIL`` come from settings so the text never hardcodes them.
-"""
+"""Public pages: privacy, terms, Gmail access, and domain verification."""
 from datetime import date
 
 from flask import Blueprint, current_app, render_template
@@ -12,6 +7,7 @@ bp = Blueprint("site", __name__)
 
 # Bump when the text of a policy page changes in substance.
 POLICY_UPDATED = date(2026, 12, 3)
+GOOGLE_VERIFICATION_FILE = "googleff19c7fdad59d6da.html"
 
 
 @bp.app_context_processor
@@ -36,3 +32,9 @@ def terms():
 @bp.get("/gmail-access")
 def gmail_access():
     return render_template("site/gmail_access.html")
+
+
+@bp.get("/googleff19c7fdad59d6da.html")
+def google_site_verification():
+    # Search Console requires this exact file at the domain root, not /static/.
+    return current_app.send_static_file(GOOGLE_VERIFICATION_FILE)
