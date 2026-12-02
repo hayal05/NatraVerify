@@ -1,0 +1,6 @@
+<footer class="site-footer">
+  <a href="{{ url_for('site.privacy') }}">Privacy policy</a>
+  <a href="{{ url_for('site.terms') }}">Terms of service</a>
+  <a href="{{ url_for('site.gmail_access') }}">How we use Gmail</a>
+  {% if support_email %}<a href="mailto:{{ support_email }}">{{ support_email }}</a>{% endif %}
+</footer>
