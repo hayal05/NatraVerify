@@ -41,9 +41,9 @@ def test_dashboard_redirects_to_login_when_logged_out(make_app):
     assert unquote(resp.headers["Location"]) == "/login?next=/dashboard"
 
 
-def test_index_redirects_to_login_when_logged_out(make_app):
+def test_index_shows_public_home_when_logged_out(make_app):
     resp = make_app().test_client().get("/")
-    assert resp.status_code == 302 and "/login" in resp.headers["Location"]
+    assert resp.status_code == 200 and b"Create account" in resp.data
 
 
 def test_logout_requires_post(make_app):
