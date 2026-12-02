@@ -1,0 +1,25 @@
+{% extends "app_base.html" %}
+{% block title %}New project - EVaaS{% endblock %}
+{% block page_title %}Projects{% endblock %}
+{% block content %}
+<h1>New project</h1>
+<section class="card form-card">
+  <form method="post" action="{{ url_for('projects.new') }}" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" value="{{ name }}" maxlength="100" autocomplete="off" required autofocus>
+    {% if errors.name %}<div class="field-error">{{ errors.name }}</div>{% endif %}
+
+    <label for="description">Description <span class="form-hint">(optional)</span></label>
+    <textarea id="description" name="description" rows="4" maxlength="500">{{ description }}</textarea>
+    <div class="form-hint">Up to 500 characters. Only you see this.</div>
+    {% if errors.description %}<div class="field-error">{{ errors.description }}</div>{% endif %}
+
+    <div class="form-actions">
+      <button type="submit">Create project</button>
+      <a href="{{ url_for('projects.index') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

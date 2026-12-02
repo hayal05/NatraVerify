@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% set nav_items = [
+  ("Dashboard", "main.dashboard", "M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"),
+  ("Projects", "projects.index", "M3 7h18M3 12h18M3 17h18"),
+  ("Email Senders", "senders.index", "M3 6h18v12H3zM3 6l9 7 9-7"),
+  ("Delivery Logs", None, "M5 4h14v16H5zM9 9h6M9 13h6"),
+  ("Usage", None, "M5 20V10M12 20V4M19 20v-7"),
+  ("API Docs", None, "M8 8l-4 4 4 4M16 8l4 4-4 4"),
+] %}
+{% block body_class %}app-page{% endblock %}
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-brand">EVaaS</div>
+    <nav>
+      <ul class="nav-list">
+        {% for label, endpoint, icon in nav_items %}
+        <li>
+          {% if endpoint %}
+          <a class="nav-link{% if request.blueprint == endpoint.split('.')[0] %} active{% endif %}" href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg>{{ label }}
+          </a>
+          {% else %}
+          <span class="nav-link disabled" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg>{{ label }}<span class="badge">Soon</span>
+          </span>
+          {% endif %}
+        </li>
+        {% endfor %}
+        {% if is_admin %}
+        <li>
+          <a class="nav-link{% if request.blueprint == 'admin' %} active{% endif %}" href="{{ url_for('admin.system_sender') }}"{% if request.endpoint == 'admin.system_sender' %} aria-current="page"{% endif %}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/></svg>Platform sender
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+  </aside>
+  <div class="sidebar-overlay" data-nav-close></div>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="topbar-title">{% block page_title %}{% endblock %}</div>
+      <div class="topbar-user">
+        <span class="user-email">{{ g.user.email }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-ghost">Log out</button>
+        </form>
+      </div>
+    </header>
+    <main class="content">
+      {% include "_flashes.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

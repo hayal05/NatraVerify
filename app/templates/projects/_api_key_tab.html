@@ -1,0 +1,50 @@
+<h2>API key</h2>
+<p class="form-hint">Your application sends this key to the EVaaS API. A key is shown once, when it is created; only its first characters are kept here so you can tell keys apart.</p>
+
+{% if api_keys %}
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Key</th>
+        <th scope="col">Status</th>
+        <th scope="col">Created (UTC)</th>
+        <th scope="col">Last used (UTC)</th>
+        <th scope="col"><span class="visually-hidden">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for key in api_keys %}
+      <tr>
+        <td><code>evaas_live_{{ key.prefix }}&hellip;</code></td>
+        <td>
+          <span class="status-badge {{ 'active' if key.is_active else 'disabled' }}">{{ key.status|capitalize }}</span>
+          {% if key.revoked %}<div class="cell-desc">{{ key.revoked }}</div>{% endif %}
+        </td>
+        <td>{{ key.created }}</td>
+        <td>{{ key.last_used or "Never" }}</td>
+        <td>
+          {% if key.is_active %}
+          <a class="btn btn-danger" href="{{ url_for('projects.revoke_key', project_id=project.id, key_id=key.id) }}">Revoke&hellip;</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if keys_truncated %}<p class="form-hint">Showing the {{ key_list_limit }} most recent keys.</p>{% endif %}
+{% else %}
+<p class="placeholder">No API key yet.</p>
+{% endif %}
+
+<div class="key-actions">
+  {% if has_active_key %}
+  <a class="btn" href="{{ url_for('projects.regenerate_key', project_id=project.id) }}">Regenerate key&hellip;</a>
+  {% else %}
+  <form method="post" action="{{ url_for('projects.generate_key', project_id=project.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-primary">Generate API key</button>
+  </form>
+  {% endif %}
+</div>

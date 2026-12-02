@@ -1,0 +1,23 @@
+{% extends "app_base.html" %}
+{% block title %}Revoke API key - EVaaS{% endblock %}
+{% block page_title %}Projects{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('projects.detail', project_id=project.id, tab='api-key') }}">&larr; Back to {{ project.name }}</a></p>
+<h1>Revoke API key</h1>
+<section class="card form-card danger-card">
+  <p>Key <code>evaas_live_{{ key.key_prefix }}&hellip;</code> of <strong class="project-title">{{ project.name }}</strong>.</p>
+  {% if key.is_active %}
+  <p>Any application using this key will stop working immediately. This cannot be undone; you can generate a new key afterwards.</p>
+  <form method="post" action="{{ url_for('projects.revoke_key', project_id=project.id, key_id=key.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-actions">
+      <button type="submit" class="btn-danger-solid">Revoke this key</button>
+      <a href="{{ url_for('projects.detail', project_id=project.id, tab='api-key') }}">Cancel</a>
+    </div>
+  </form>
+  {% else %}
+  <p class="notice" role="status">This key is already revoked.</p>
+  <div class="form-actions"><a href="{{ url_for('projects.detail', project_id=project.id, tab='api-key') }}">Back</a></div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "app_base.html" %}
+{% block title %}Disconnect Gmail - EVaaS{% endblock %}
+{% block page_title %}Projects{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('projects.detail', project_id=project.id, tab='senders') }}">&larr; Back to {{ project.name }}</a></p>
+<h1>Disconnect Gmail</h1>
+<section class="card form-card danger-card">
+  <p>{{ slot_label }} of <strong class="project-title">{{ project.name }}</strong>: <strong class="sender-address">{{ address }}</strong>.</p>
+  <p>EVaaS will delete its saved access to this Gmail account and ask Google to remove that access. This project will no longer send email from this account. You can connect it again, or another account, at any time.</p>
+  <form method="post" action="{{ url_for('projects.disconnect_sender', project_id=project.id, slot=slot) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-actions">
+      <button type="submit" class="btn-danger-solid">Disconnect this account</button>
+      <a href="{{ url_for('projects.detail', project_id=project.id, tab='senders') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

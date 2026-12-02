@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EVaaS{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body class="{% block body_class %}auth-page{% endblock %}">
+{# Default shell: a centred card, used by login, register, reset and error pages.
+   Signed-in pages extend app_base.html, which replaces this block. #}
+{% block body %}
+  <main class="auth-card">
+    <div class="auth-brand">EVaaS</div>
+    {% include "_flashes.html" %}
+    {% block content %}{% endblock %}
+  </main>
+{% endblock %}
+</body>
+</html>

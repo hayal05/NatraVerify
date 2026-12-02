@@ -1,0 +1,21 @@
+{% extends "app_base.html" %}
+{% block title %}Regenerate API key - EVaaS{% endblock %}
+{% block page_title %}Projects{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('projects.detail', project_id=project.id, tab='api-key') }}">&larr; Back to {{ project.name }}</a></p>
+<h1>Regenerate API key</h1>
+<section class="card form-card danger-card">
+  {% if has_active %}
+  <p>This revokes the current key of <strong class="project-title">{{ project.name }}</strong> and creates a new one. Any application still using the old key will stop working immediately.</p>
+  {% else %}
+  <p><strong class="project-title">{{ project.name }}</strong> has no active key. This will create a new one.</p>
+  {% endif %}
+  <form method="post" action="{{ url_for('projects.regenerate_key', project_id=project.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-actions">
+      <button type="submit" class="btn-danger-solid">Regenerate key</button>
+      <a href="{{ url_for('projects.detail', project_id=project.id, tab='api-key') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

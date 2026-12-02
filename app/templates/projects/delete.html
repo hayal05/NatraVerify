@@ -1,0 +1,21 @@
+{% extends "app_base.html" %}
+{% block title %}Delete {{ project.name }} - EVaaS{% endblock %}
+{% block page_title %}Projects{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('projects.detail', project_id=project.id, tab='settings') }}">&larr; Back to settings</a></p>
+<h1>Delete project</h1>
+<section class="card form-card danger-card">
+  <p>You are about to permanently delete <strong class="project-title">{{ project.name }}</strong>.</p>
+  <p>This removes its API key, connected Gmail senders, templates, logs and usage. It cannot be undone, and any application using this project's API key will stop working.</p>
+  <form method="post" action="{{ url_for('projects.delete', project_id=project.id) }}" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="confirm_name">Type the project name to confirm</label>
+    <input id="confirm_name" name="confirm_name" type="text" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" required autofocus>
+    {% if error %}<div class="field-error" role="alert">{{ error }}</div>{% endif %}
+    <div class="form-actions">
+      <button type="submit" class="btn-danger-solid">Delete this project</button>
+      <a href="{{ url_for('projects.detail', project_id=project.id, tab='settings') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "app_base.html" %}
+{% block title %}Projects - EVaaS{% endblock %}
+{% block page_title %}Projects{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Projects</h1>
+  <a class="btn btn-primary" href="{{ url_for('projects.new') }}">New project</a>
+</div>
+{% if projects %}
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Created</th></tr>
+    </thead>
+    <tbody>
+      {% for project in projects %}
+      <tr>
+        <td>
+          <div class="cell-name"><a href="{{ url_for('projects.detail', project_id=project.id) }}">{{ project.name }}</a></div>
+          {% if project.description %}<div class="cell-desc">{{ project.description|truncate(140) }}</div>{% endif %}
+        </td>
+        <td><span class="status-badge {{ project.status }}">{{ project.status|capitalize }}</span></td>
+        <td>{{ project.created_at.strftime("%Y-%m-%d") }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<section class="card empty-state">
+  <h2>No projects yet</h2>
+  <p>A project holds your API key, Gmail senders and settings. Create your first project to get started.</p>
+  <p><a class="btn btn-primary" href="{{ url_for('projects.new') }}">New project</a></p>
+</section>
+{% endif %}
+{% endblock %}

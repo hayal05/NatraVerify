@@ -1,0 +1,31 @@
+<h2>Settings</h2>
+<form method="post" action="{{ url_for('projects.update_settings', project_id=project.id) }}" class="settings-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" value="{{ form.name }}" maxlength="100" autocomplete="off" required>
+  {% if errors.name %}<div class="field-error">{{ errors.name }}</div>{% endif %}
+
+  <label for="description">Description <span class="form-hint">(optional)</span></label>
+  <textarea id="description" name="description" rows="3" maxlength="500">{{ form.description }}</textarea>
+  {% if errors.description %}<div class="field-error">{{ errors.description }}</div>{% endif %}
+
+  <h3>Verification</h3>
+  {% for field, bounds in settings_bounds.items() %}
+  <label for="{{ field }}">{{ bounds[0] }}</label>
+  <input id="{{ field }}" name="{{ field }}" type="number" inputmode="numeric" class="num-input" min="{{ bounds[1] }}" max="{{ bounds[2] }}" step="1" value="{{ form[field] }}" required>
+  <div class="form-hint">Between {{ bounds[1] }} and {{ bounds[2] }}.{% if field == 'otp_resend_cooldown_seconds' %} Minimum wait before the same code can be sent again.{% elif field == 'otp_max_resends' %} Use 0 to turn resend off.{% endif %}</div>
+  {% if errors[field] %}<div class="field-error">{{ errors[field] }}</div>{% endif %}
+  {% endfor %}
+
+  <div class="form-actions">
+    <button type="submit">Save settings</button>
+    <a href="{{ url_for('projects.detail', project_id=project.id, tab='settings') }}">Cancel</a>
+  </div>
+</form>
+
+<section class="danger-zone">
+  <h3>Delete project</h3>
+  <p class="form-hint">Permanently removes this project and everything in it. You will be asked to type its name.</p>
+  <a class="btn btn-danger" href="{{ url_for('projects.delete', project_id=project.id) }}">Delete project&hellip;</a>
+</section>

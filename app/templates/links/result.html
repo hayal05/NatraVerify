@@ -1,0 +1,23 @@
+<!doctype html>
+{# Result page of a clicked verification link (Task 4.4.5).
+   Standalone on purpose: it does NOT extend base.html, because that shell reads the session for
+   flash messages and loads the site script. Nothing here may carry the token: no form, no script,
+   no image and no link. #}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>{{ page.title }} - EVaaS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="auth-page">
+  <main class="auth-card link-result link-result-{{ page.tone }}" data-result="{{ page.key }}">
+    <div class="auth-brand">EVaaS</div>
+    <h1>{{ page.heading }}</h1>
+    <p>{{ page.message }}</p>
+    <p class="link-result-hint">{{ page.hint }}</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% extends "app_base.html" %}
+{% block title %}Email Senders - EVaaS{% endblock %}
+{% block page_title %}Email Senders{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Email Senders</h1>
+</div>
+<p class="cell-desc">The Gmail accounts each project sends from. Open a project to connect or reconnect a sender.</p>
+{% if projects %}
+{% for project in projects %}
+<section class="sender-project" id="project-{{ project.id }}">
+  <h2><a href="{{ url_for('projects.detail', project_id=project.id, tab='senders') }}">{{ project.name }}</a></h2>
+  <div class="sender-slots">
+    {% for card in cards[project.id] %}
+    <div class="sender-slot">
+      <h3>{{ card.label }} <span class="sender-badge {{ card.status }}">{{ card.status_label }}</span></h3>
+      {% if card.connected %}
+      <dl class="sender-facts">
+        <dt>Gmail address</dt><dd class="sender-address">{{ card.address }}</dd>
+        <dt>Last tested</dt><dd>{% if card.last_tested %}{{ card.last_tested }} UTC{% else %}Never{% endif %}</dd>
+        {% if card.last_error %}<dt>Last error</dt><dd class="sender-error">{{ card.last_error }}</dd>{% endif %}
+      </dl>
+      {% else %}
+      <p class="sender-state">Not connected</p>
+      {% endif %}
+      {% if card.needs_reconnect %}
+      <p class="sender-warning">EVaaS can no longer send email from this Gmail account. Reconnect it, choosing the same account, to start sending again.</p>
+      {% if google.ok %}
+      <form method="post" action="{{ url_for('projects.connect_sender', project_id=project.id, slot=card.slot) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-primary">Reconnect Gmail</button>
+      </form>
+      {% endif %}
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <p><a class="btn" href="{{ url_for('projects.detail', project_id=project.id, tab='senders') }}">Manage senders</a></p>
+</section>
+{% endfor %}
+{% if not google.ok %}<p class="notice" role="status">{{ google.user_message }}</p>{% endif %}
+{% else %}
+<section class="card empty-state">
+  <h2>No projects yet</h2>
+  <p>Senders belong to a project. Create a project, then connect a Gmail account on its Senders tab.</p>
+  <p><a class="btn btn-primary" href="{{ url_for('projects.new') }}">New project</a></p>
+</section>
+{% endif %}
+{% endblock %}

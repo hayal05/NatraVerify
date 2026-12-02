@@ -1,0 +1,42 @@
+{% extends "app_base.html" %}
+{% block title %}{{ project.name }} - EVaaS{% endblock %}
+{% block page_title %}Projects{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('projects.index') }}">&larr; Projects</a></p>
+<div class="page-head">
+  <div>
+    <h1 class="project-title">{{ project.name }}</h1>
+    {% if project.description %}<div class="cell-desc">{{ project.description }}</div>{% endif %}
+  </div>
+  <div class="head-actions">
+    <span class="status-badge {{ project.status }}">{{ project.status|capitalize }}</span>
+    <form method="post" action="{{ url_for('projects.disable' if project.is_active else 'projects.enable', project_id=project.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="tab" value="{{ active_tab }}">
+      <button type="submit" class="btn">{{ "Disable project" if project.is_active else "Enable project" }}</button>
+    </form>
+  </div>
+</div>
+{% if not project.is_active %}
+<p class="notice" role="status">This project is disabled. Its API key will be rejected until you enable it again.</p>
+{% endif %}
+
+<nav class="tabs" aria-label="Project sections">
+  {% for key, label in tabs %}
+  <a class="tab{% if key == active_tab %} active{% endif %}" href="{{ url_for('projects.detail', project_id=project.id, tab=key) }}"{% if key == active_tab %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+
+<section class="card tab-panel" id="tab-{{ active_tab }}">
+  {% if active_tab == "api-key" %}
+  {% include "projects/_api_key_tab.html" %}
+  {% elif active_tab == "senders" %}
+  {% include "projects/_senders_tab.html" %}
+  {% elif active_tab == "settings" %}
+  {% include "projects/_settings_form.html" %}
+  {% elif active_tab == "usage" %}
+  <h2>Usage</h2>
+  <p class="placeholder">Usage statistics are coming soon.</p>
+  {% endif %}
+</section>
+{% endblock %}

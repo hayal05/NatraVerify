@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Create account - EVaaS{% endblock %}
+{% block content %}
+<h1>Create your account</h1>
+<form method="post" action="{{ url_for('auth.register') }}" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" value="{{ email }}" autocomplete="email" required>
+  {% if errors.email %}<div class="field-error">{{ errors.email }}</div>{% endif %}
+
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="new-password" required>
+  {% if errors.password %}<div class="field-error">{{ errors.password }}</div>{% endif %}
+
+  <label for="confirm_password">Confirm password</label>
+  <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required>
+  {% if errors.confirm_password %}<div class="field-error">{{ errors.confirm_password }}</div>{% endif %}
+
+  <button type="submit">Create account</button>
+</form>
+<p>Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+{% endblock %}

@@ -1,0 +1,12 @@
+<h2>Senders</h2>
+<p class="cell-desc">Emails are sent from your own Gmail accounts. Connect a primary sender and, optionally, a backup.</p>
+<div class="sender-slots">
+  {% for card in sender_cards %}
+  {% include "projects/_sender_card.html" %}
+  {% endfor %}
+</div>
+{% if google.ok %}
+<p class="cell-desc" id="sender-help">You will be taken to Google to choose a Gmail account. EVaaS asks only for permission to send email from it and to see its address.</p>
+{% else %}
+<p class="notice" id="sender-help" role="status">{{ google.user_message }}</p>
+{% endif %}

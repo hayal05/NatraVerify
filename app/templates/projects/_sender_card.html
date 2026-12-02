@@ -1,0 +1,42 @@
+{# One sender slot. Needs: project, card, google. Shows no token, only display fields. #}
+<div class="sender-slot" id="sender-{{ card.slot }}">
+  <h3>{{ card.label }} <span class="sender-badge {{ card.status }}">{{ card.status_label }}</span></h3>
+  <p class="cell-desc">{{ card.hint }}</p>
+  {% if card.connected %}
+  <dl class="sender-facts">
+    <dt>Gmail address</dt><dd class="sender-address">{{ card.address }}</dd>
+    <dt>Last tested</dt><dd>{% if card.last_tested %}{{ card.last_tested }} UTC{% else %}Never{% endif %}</dd>
+    {% if card.last_error %}<dt>Last error</dt><dd class="sender-error">{{ card.last_error }}</dd>{% endif %}
+  </dl>
+  {% else %}
+  <p class="sender-state">Not connected</p>
+  {% endif %}
+  {% if card.needs_reconnect %}
+  <p class="sender-warning">EVaaS can no longer send email from this Gmail account. Reconnect it, choosing the same account, to start sending again.</p>
+  {% endif %}
+  <div class="sender-actions">
+    {% if google.ok %}
+    <form method="post" action="{{ url_for('projects.connect_sender', project_id=project.id, slot=card.slot) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn{% if card.needs_reconnect %} btn-primary{% endif %}">{% if card.connected %}Reconnect Gmail{% else %}Connect Gmail{% endif %}</button>
+    </form>
+    {% if card.connected %}
+    <form method="post" action="{{ url_for('projects.check_sender', project_id=project.id, slot=card.slot) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn">Test connection</button>
+    </form>
+    <form method="post" action="{{ url_for('projects.send_test_email_route', project_id=project.id, slot=card.slot) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn">Send test email</button>
+    </form>
+    {% endif %}
+    {% else %}
+    <button type="button" class="btn" disabled aria-describedby="sender-help">{% if card.connected %}Reconnect Gmail{% else %}Connect Gmail{% endif %}</button>
+    {% if card.connected %}<button type="button" class="btn" disabled aria-describedby="sender-help">Test connection</button>
+    <button type="button" class="btn" disabled aria-describedby="sender-help">Send test email</button>{% endif %}
+    {% endif %}
+    {% if card.connected %}
+    <a class="btn btn-danger" href="{{ url_for('projects.disconnect_sender', project_id=project.id, slot=card.slot) }}">Disconnect&hellip;</a>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,24 @@
+{% extends "app_base.html" %}
+{% block title %}Dashboard - EVaaS{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Overview</h1>
+<section class="stats" aria-label="Account totals">
+  {% for stat in stats %}
+  <div class="stat">
+    <div class="stat-value">{{ stat.value }}</div>
+    <div class="stat-label">{{ stat.label }}</div>
+  </div>
+  {% endfor %}
+</section>
+
+{% if project_count == 0 %}
+<section class="card empty-state">
+  <h2>No projects yet</h2>
+  <p>A project holds your API key, Gmail senders and settings. Create your first project to get started.</p>
+  <p><a class="btn btn-primary" href="{{ url_for('projects.new') }}">New project</a></p>
+</section>
+{% else %}
+<p><a href="{{ url_for('projects.index') }}">View all projects &rarr;</a></p>
+{% endif %}
+{% endblock %}
