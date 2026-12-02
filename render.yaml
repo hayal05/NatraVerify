@@ -1,0 +1,53 @@
+# Render Blueprint for EVaaS (Task S.3). Free web service + free PostgreSQL.
+# Values marked `sync: false` are asked for in the Render dashboard and never live in git.
+# The start command applies migrations, then starts gunicorn. The app refuses to start
+# (and the deploy log says why) if a required setting is missing or unsafe; see
+# app/production_check.py and the "Deploy to Render" section of README.md.
+databases:
+  - name: evaas-db
+    plan: free
+    databaseName: evaas
+    user: evaas
+
+services:
+  - type: web
+    name: evaas
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # One request at a time per sync worker, so the connection-pool open item (status.md)
+    # cannot trigger. The timeout is above the slowest send (about 30 s, see 4.1.6).
+    # No --access-logfile: the link token is in the URL path of /api/v1/links/verify/<token>
+    # and the OAuth callback carries a code in its query string (status.md, open items).
+    startCommand: flask --app wsgi db upgrade && gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: APP_ENV
+        value: production
+      - key: SYSTEM_MAIL_BACKEND
+        value: gmail
+      - key: DATABASE_URL
+        fromDatabase:
+          name: evaas-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      # Fernet key: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+      # Keep a copy somewhere safe: without it every stored Gmail token is unreadable.
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false
+      # Public https address of this service, no trailing path, e.g. https://evaas.onrender.com
+      - key: APP_BASE_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      # APP_BASE_URL + /oauth/google/callback, also listed in the Google Cloud console.
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      # Comma-separated admin emails. Register these accounts BEFORE sharing the URL.
+      - key: ADMIN_EMAILS
+        sync: false
