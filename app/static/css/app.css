@@ -161,3 +161,29 @@ form button.btn-danger-solid[type=submit]:hover { filter: brightness(.9); }
 .sender-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .sender-actions form { margin: 0; }
 .sender-project { margin-bottom: 1.5rem; }
+
+/* Public pages: home, privacy, terms, Gmail access (Task 6.3.2) and the footer links */
+.site-footer { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: 1.5rem; padding-top: .9rem; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--accent); }
+.main-col > .site-footer { margin: auto 0 0; padding: 1rem 1.5rem; }
+.site-page { min-height: 100vh; display: flex; flex-direction: column; }
+.site-page .site-footer { margin: auto 0 0; padding: 1rem max(1rem, calc((100% - 44rem) / 2)); background: var(--surface); }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem max(1rem, calc((100% - 44rem) / 2)); background: var(--surface); border-bottom: 1px solid var(--border); }
+.site-brand { font-weight: 700; letter-spacing: .02em; color: var(--accent); text-decoration: none; }
+.site-nav { display: flex; align-items: center; gap: 1rem; }
+.prose { width: 100%; max-width: 44rem; margin: 0 auto; padding: 2rem 1rem 2.5rem; }
+.prose h1 { font-size: 1.7rem; line-height: 1.25; margin-bottom: .5rem; }
+.prose h2 { font-size: 1.15rem; margin: 1.75rem 0 .4rem; }
+.prose p, .prose li { max-width: 40rem; }
+.prose ul, .prose ol { padding-left: 1.25rem; }
+.prose li { margin: .3rem 0; }
+.prose .lead { font-size: 1.05rem; color: var(--text); }
+.prose .updated { color: var(--muted); font-size: .85rem; margin: 0 0 1rem; }
+.prose .table { width: 100%; border-collapse: collapse; margin: .5rem 0; font-size: .92rem; }
+.prose .table th, .prose .table td { text-align: left; vertical-align: top; padding: .55rem .6rem; border-bottom: 1px solid var(--border); }
+.prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88rem; }
+.home-title { font-size: 2rem !important; }
+.home-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 2rem; }
+.steps li { margin: .6rem 0; }
+@media (max-width: 30rem) { .home-title { font-size: 1.6rem !important; } }
