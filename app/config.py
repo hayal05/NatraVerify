@@ -54,6 +54,11 @@ class Config:
     # Who may connect the platform's own Gmail sender (Task 3.3.8): a comma- or
     # space-separated list of account emails. Empty means nobody (fails closed).
     ADMIN_EMAILS = os.environ.get("ADMIN_EMAILS") or ""
+
+    # Public pages (home, privacy, terms, Gmail access). SITE_NAME must match the app
+    # name on the Google consent screen; SUPPORT_EMAIL is the contact shown on them.
+    SITE_NAME = (os.environ.get("SITE_NAME") or "EVaaS").strip()
+    SUPPORT_EMAIL = (os.environ.get("SUPPORT_EMAIL") or "").strip()
     PASSWORD_RESET_LIFETIME_MINUTES = 60
 
     # API keys: how often a key's last_used_at may be written (Task 2.3.5). A
