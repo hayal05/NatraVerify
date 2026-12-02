@@ -100,6 +100,11 @@ def production_problems(config):
         errors.append("ADMIN_EMAILS must list at least one admin when SYSTEM_MAIL_BACKEND=gmail "
                       "(nobody could connect the platform's Gmail sender)")
 
+    support = config.get("SUPPORT_EMAIL")
+    if not (isinstance(support, str) and "@" in support):
+        warnings.append("SUPPORT_EMAIL is not set: the privacy policy and terms show no contact address "
+                        "(Google's verification needs one)")
+
     return errors, warnings
 
 
