@@ -66,6 +66,8 @@ python -m pytest -q                  # full suite against real PostgreSQL
 | `TEST_DATABASE_URL` | Optional; PostgreSQL server used by DB-backed tests |
 | `APP_BASE_URL` | Public base URL for emailed links (set in production; otherwise the request's host is used) |
 | `SYSTEM_MAIL_BACKEND` | `disabled` (default), `console` (local dev) or `gmail` (sends through the system sender connected at `/admin/system-sender`) |
+| `SITE_NAME` | Name shown on the public pages (default `EVaaS`). Use the same name as the app name on the Google consent screen |
+| `SUPPORT_EMAIL` | Contact address on the privacy policy and terms. Empty hides it and logs a production warning |
 | `ADMIN_EMAILS` | Comma- or space-separated emails of the administrators who may connect the platform's own Gmail sender at `/admin/system-sender`. Empty (default) means nobody. **Register the admin account(s) before the service is public**: registration does not verify email addresses yet, so whoever registers a listed address first becomes its admin |
 | `APP_ENV` | `production` (set by `render.yaml`) turns on the fail-fast checks described under Deploy to Render; default `development` |
 | `TOKEN_ENCRYPTION_KEY` | Fernet key for encrypting OAuth refresh tokens; required outside tests (the app refuses to start without a valid one). Several keys separated by commas allow rotation: the first encrypts, all decrypt |
