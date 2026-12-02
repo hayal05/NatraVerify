@@ -44,7 +44,7 @@ def create_app(config_overrides=None):
     log_google_status(app)
     app.extensions["system_mailer"] = build_mailer(app.config["SYSTEM_MAIL_BACKEND"])
 
-    from . import admin, api, auth, health, main, models, oauth_google, password_reset, projects, senders  # noqa: F401 - models imported so metadata is registered
+    from . import admin, api, auth, health, main, models, oauth_google, password_reset, projects, senders, site  # noqa: F401 - models imported so metadata is registered
     from .errors import register_error_handlers
 
     app.register_blueprint(health.bp)
@@ -55,6 +55,7 @@ def create_app(config_overrides=None):
     app.register_blueprint(oauth_google.bp)
     app.register_blueprint(senders.bp)
     app.register_blueprint(admin.bp)
+    app.register_blueprint(site.bp)
     app.register_blueprint(main.bp)
     register_error_handlers(app)
     return app
