@@ -1,4 +1,4 @@
-# EVaaS: Email Verification as a Service
+# NatraVerify: Email Verification as a Service
 
 Flask + PostgreSQL service that sends OTP codes and verification links through customers' own Gmail accounts (Google OAuth, `gmail.send`). Targets Render Free.
 
@@ -11,7 +11,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # fill in values, then export them (or use your shell's dotenv)
 export SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
-export DATABASE_URL=postgresql://user:password@localhost:5432/evaas
+export DATABASE_URL=postgresql://user:password@localhost:5432/natraverify
 flask --app wsgi run        # or: gunicorn wsgi:app
 curl localhost:5000/health  # {"database":"ok","status":"ok"}
 ```
@@ -24,7 +24,7 @@ Password reset email goes out through the platform's Gmail sender when `SYSTEM_M
 
 ## Deploy to Render
 
-`render.yaml` is a Blueprint: one free web service (`evaas`) and one free PostgreSQL database. The start command runs `flask --app wsgi db upgrade` and then gunicorn (2 sync workers, 60 s timeout, no access log because the link token is in a URL path).
+`render.yaml` is a Blueprint: one free web service (`natraverify`) and one free PostgreSQL database. The start command runs `flask --app wsgi db upgrade` and then gunicorn (2 sync workers, 60 s timeout, no access log because the link token is in a URL path).
 
 1. Pick the service name in `render.yaml` and note the address Render will give it (`https://<name>.onrender.com`). If Render adds a suffix because the name is taken, use the real address.
 2. In the Google Cloud console add the authorized redirect URI `<address>/oauth/google/callback`.
@@ -66,7 +66,7 @@ python -m pytest -q                  # full suite against real PostgreSQL
 | `TEST_DATABASE_URL` | Optional; PostgreSQL server used by DB-backed tests |
 | `APP_BASE_URL` | Public base URL for emailed links (set in production; otherwise the request's host is used) |
 | `SYSTEM_MAIL_BACKEND` | `disabled` (default), `console` (local dev) or `gmail` (sends through the system sender connected at `/admin/system-sender`) |
-| `SITE_NAME` | Name shown on the public pages (default `EVaaS`). Use the same name as the app name on the Google consent screen |
+| `SITE_NAME` | Name shown on the public pages (default `NatraVerify`). Use the same name as the app name on the Google consent screen |
 | `SUPPORT_EMAIL` | Contact address on the privacy policy and terms. Empty hides it and logs a production warning |
 | `ADMIN_EMAILS` | Comma- or space-separated emails of the administrators who may connect the platform's own Gmail sender at `/admin/system-sender`. Empty (default) means nobody. **Register the admin account(s) before the service is public**: registration does not verify email addresses yet, so whoever registers a listed address first becomes its admin |
 | `APP_ENV` | `production` (set by `render.yaml`) turns on the fail-fast checks described under Deploy to Render; default `development` |
