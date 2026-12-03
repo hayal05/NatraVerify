@@ -13,7 +13,7 @@ GOOGLE_VERIFICATION_FILE = "googleff19c7fdad59d6da.html"
 @bp.app_context_processor
 def _inject_site():
     return {
-        "site_name": current_app.config.get("SITE_NAME") or "EVaaS",
+        "site_name": current_app.config.get("SITE_NAME") or "NatraVerify",
         "support_email": current_app.config.get("SUPPORT_EMAIL") or "",
         "policy_updated": POLICY_UPDATED.strftime("%B %-d, %Y"),
     }
