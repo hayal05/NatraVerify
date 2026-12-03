@@ -57,7 +57,7 @@ class Config:
 
     # Public pages (home, privacy, terms, Gmail access). SITE_NAME must match the app
     # name on the Google consent screen; SUPPORT_EMAIL is the contact shown on them.
-    SITE_NAME = (os.environ.get("SITE_NAME") or "EVaaS").strip()
+    SITE_NAME = (os.environ.get("SITE_NAME") or "NatraVerify").strip()
     SUPPORT_EMAIL = (os.environ.get("SUPPORT_EMAIL") or "").strip()
     PASSWORD_RESET_LIFETIME_MINUTES = 60
 
