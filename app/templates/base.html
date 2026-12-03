@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}EVaaS{% endblock %}</title>
+  <title>{% block title %}NatraVerify{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
   <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 </head>
@@ -12,7 +12,7 @@
    Signed-in pages extend app_base.html, which replaces this block. #}
 {% block body %}
   <main class="auth-card">
-    <div class="auth-brand">EVaaS</div>
+    <div class="auth-brand">NatraVerify</div>
     {% include "_flashes.html" %}
     {% block content %}{% endblock %}
     {% include "_footer.html" %}
