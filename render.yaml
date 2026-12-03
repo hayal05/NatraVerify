@@ -53,7 +53,7 @@ services:
         sync: false
       # Name shown on the public pages; must match the app name on the Google consent screen.
       - key: SITE_NAME
-        value: EVaaS
+        value: NatraVerify
       # Contact address on the privacy policy and terms (Google's verification needs one).
       - key: SUPPORT_EMAIL
         sync: false
